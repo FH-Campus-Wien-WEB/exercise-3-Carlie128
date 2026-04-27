@@ -79,27 +79,6 @@ function putMovie() {
   xhr.send(JSON.stringify(movie));
 }
 
-function postMovie() {
-  const movie = getMovie();
-
-  const xhr = new XMLHttpRequest();
-
-  xhr.open("POST", "/movies");
-
-  xhr.setRequestHeader("Content-Type", "application/json");
-
-  xhr.onload = function () {
-    if (xhr.status === 201) {
-      location.href = "index.html";
-    } else {
-      alert("Saving of movie data failed. Status code was " + xhr.status);
-    }
-  };
-
-  console.log("POST movie:", getMovie());
-
-  xhr.send(JSON.stringify(movie));
-}
 
 
 
@@ -107,7 +86,7 @@ function postMovie() {
 const imdbID = new URLSearchParams(window.location.search).get("imdbID");
 
 const xhr = new XMLHttpRequest();
-xhr.open("GET", "/movies/" + imdbID);
+xhr.open("GET", "/movie/" + imdbID);
 xhr.onload = function () {
   if (xhr.status === 200) {
     setMovie(JSON.parse(xhr.responseText));

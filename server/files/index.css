@@ -47,12 +47,79 @@ textarea {
             justify-content: center;
         }
 
-        body {
-            background-color: rgb(227, 236, 238);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+@import url(base.css);
+
+body {
+  margin: 0;
+  background-color: rgb(227, 236, 238);
+  display: grid;
+  grid-template-areas:
+    "h"
+    "n"
+    "m"
+    "f";
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-columns: 1fr;
+  height: 100vh;
+}
+
+header {
+  grid-area: h;
+  background-color: #333;
+  color: white;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+nav {
+  grid-area: n;
+  background-color: #f4f4f4;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+nav button {
+  padding: 0.5rem;
+}
+
+main {
+  grid-area: m;
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+footer {
+  grid-area: f;
+  background-color: #333;
+  color: white;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  body {
+    grid-template-areas:
+      "h h"
+      "n m"
+      "f f";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 250px 1fr;
+  }
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
 
         h1 {
             font-family: 'Courier New', Courier, monospace;

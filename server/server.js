@@ -24,8 +24,24 @@ function saveMovies() {
 
 //all movies
 app.get('/movies', function (req, res) {
-  res.json(Object.values(movieModel))
+  let movies = Object.values(movieModel);
+  if (req.query.genre) {
+    movies = movies.filter(movie => movie.Genres && movie.Genres.includes(req.query.genre));
+  }
+  res.json(movies);
 })
+
+//genres
+app.get('/genres', function (req, res) {
+  const genres = new Set();
+  Object.values(movieModel).forEach(movie => {
+    if (movie.Genres) {
+      movie.Genres.forEach(genre => genres.add(genre));
+    }
+  });
+  const sortedGenres = Array.from(genres).sort();
+  res.json(sortedGenres);
+});
 
 
 //raw data of movie model
@@ -54,23 +70,32 @@ app.post('/movies', function (req, res) {
 app.put('/movies/:imdbID', function (req, res) {
   const imdbID = req.params.imdbID;
 
+  // CREATE
   if (!movieModel[imdbID]) {
-    return res.sendStatus(404);
+    const newMovie = {
+      ...req.body,
+      imdbID
+    };
+
+    movieModel[imdbID] = newMovie;
+
+    saveMovies();
+
+    console.log("Neu hinzugefügt:", imdbID);
+    return res.status(201).json(newMovie);
   }
 
-  // FULL REPLACE 
-  movieModel[imdbID] = 
-  {
-    ...req.body, imdbID 
+  // UPDATE 
+  movieModel[imdbID] = {
+    ...req.body,
+    imdbID
   };
 
   saveMovies();
 
   console.log("Aktualisiert:", imdbID);
-
   return res.sendStatus(200);
 });
-
 
 app.listen(3000, () => {
   console.log("Server now listening on [localhost](http://localhost:3000/)");
